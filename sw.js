@@ -1,12 +1,12 @@
-// Service worker da PIB no Caiçara — Agenda: recebe avisos push, abre os
+// Service worker da Agenda do Pastor — PIB no Caiçara: recebe avisos push, abre os
 // Lembretes e permite instalar o app no Android (ícone na tela inicial).
 //
 // Velocidade: os arquivos de /assets/ têm código de versão no nome e nunca
 // mudam no mesmo endereço, então vêm direto do cache. As páginas buscam a
 // rede primeiro (publicação nova aparece na hora) e só usam o cache sem
 // internet. Logo e ícones abrem do cache e atualizam em segundo plano.
-const CACHE = 'pastor-v1'
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/logo.png']
+const CACHE = 'pastor-v2'
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.png', './logo-estrela.png']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
