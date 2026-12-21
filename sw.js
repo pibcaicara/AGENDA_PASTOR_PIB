@@ -5,7 +5,7 @@
 // mudam no mesmo endereço, então vêm direto do cache. As páginas buscam a
 // rede primeiro (publicação nova aparece na hora) e só usam o cache sem
 // internet. Logo e ícones abrem do cache e atualizam em segundo plano.
-const CACHE = 'pastor-v2'
+const CACHE = 'pastor-v3'
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.png', './logo-estrela.png']
 
 self.addEventListener('install', (event) => {
@@ -98,14 +98,14 @@ self.addEventListener('push', (event) => {
     icon: '/icon-192.png',
     badge: '/icon-192.png',
     tag: data.tag || 'agenda-lembrete',
-    data: { url: data.url || '/lembretes' },
+    data: { url: data.url || './' },
   }
   event.waitUntil(self.registration.showNotification(title, options))
 })
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
-  const url = (event.notification.data && event.notification.data.url) || '/lembretes'
+  const url = (event.notification.data && event.notification.data.url) || './'
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
       for (const client of clients) {
