@@ -5,7 +5,7 @@
 // mudam no mesmo endereço, então vêm direto do cache. As páginas buscam a
 // rede primeiro (publicação nova aparece na hora) e só usam o cache sem
 // internet. Logo e ícones abrem do cache e atualizam em segundo plano.
-const CACHE = 'pastor-v27'
+const CACHE = 'pastor-v28'
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo.png', './logo-estrela.png']
 
 self.addEventListener('install', (event) => {
